@@ -1,0 +1,45 @@
+This shows how to setup the buildsystem for the "AirDigital Zgemma H7 4K UHD" Settop Box  
+
+
+* Install needed packages for Ubuntu
+
+`sudo apt-get install git make gcc g++ diffstat texinfo chrpath libsdl2-dev gawk subversion python python2.7`
+
+* Create a folder for the buildsystem inside your home folder
+
+`mkdir ~/yocto`
+
+* Clone poky project into the buildsystem folder
+
+`cd ~/yocto`
+
+`git clone -b zeus git://git.yoctoproject.org/poky`
+
+* Clone meta layers for neutrino and zgemma into the poky folder
+
+`cd poky`
+
+`git clone -b zeus https://github.com/neutrino-hd/meta-zgemma.git`
+
+`git clone -b zeus https://github.com/neutrino-hd/meta-neutrino.git`
+
+`git clone -b zeus https://github.com/meta-qt5/meta-qt5.git`
+
+* Set the config example to an export variable
+
+to build a neutrino image:
+`export TEMPLATECONF=meta-zgemma/example_neutrino`
+
+* Create the folder "build-hd7" using a shellscript (the script jumps automatically into the build folder)
+
+`. ./oe-init-build-env build-h7`
+
+* Adjust the config to your needs 
+
+`gedit conf/local.conf`
+
+* After that you can build the image with
+
+`bitbake neutrino-image`
+
+Finally the image can be found in tmp/deploy/images/h7
